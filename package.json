@@ -149,7 +149,7 @@
 			"optional": true
 		}
 	},
-	"packageManager": "pnpm@12.16.1",
+	"packageManager": "pnpm@12.23.0",
 	"engines": {
 		"node": "^24.16.0 || >=26.3.0"
 	},
