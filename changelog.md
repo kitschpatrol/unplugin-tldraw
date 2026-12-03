@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 (Node.js support requirements have sometimes increased in minor or patch releases.)
 
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [1.1.6] - 2026-12-02
+
+### Changed
+
+- Use the tldraw 5.6.2 renderer for `.tldr` imports, supporting sketches with newer shape schemas.
+
+### Security
+
+- Raise the minimum `@kitschpatrol/tldraw-cli` version to 6.1.2 to pick up fixes for three advisories affecting `@hono/node-server` and `ws` ([#3](https://github.com/kitschpatrol/unplugin-tldraw/pull/3)).
+
+### Documentation
+
+- Refresh the readme’s contribution guidance and document how `chagent` maintains the changelog.
+
+### Maintenance
+
+- Update the runtime logging dependency `lognow` to ^0.8.10.
+- Add a package changelog and configure `pnpm release` to generate its entries with `chagent` ^0.9.0.
+- Refresh shared-config, Vite, Vitest, Playwright, tsdown, and other development dependencies. Limit development installs of `@farmfe/core` to ^1.7.11.
+- Refresh GitHub Actions for CI, release notes and publishing, repository metadata sync, and automated dependency updates.
+- Update pnpm to 12.25.1 and refresh the workspace’s minimum release age exemptions for updated dependencies.
+- Allow pnpm to synchronize `tsdown`’s agent skills into the workspace.
+
 ## [1.1.5] - 2026-11-02
 
 ### Maintenance
@@ -108,3 +133,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [1.1.3]: https://github.com/kitschpatrol/unplugin-tldraw/compare/v1.1.2...v1.1.3
 [1.1.4]: https://github.com/kitschpatrol/unplugin-tldraw/compare/v1.1.3...v1.1.4
 [1.1.5]: https://github.com/kitschpatrol/unplugin-tldraw/compare/v1.1.4...v1.1.5
+[1.1.6]: https://github.com/kitschpatrol/unplugin-tldraw/compare/v1.1.5...v1.1.6
