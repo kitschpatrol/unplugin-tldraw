@@ -5,8 +5,12 @@ allowBuilds:
   unrs-resolver: true
 ignoreWorkspaceRootCheck: true
 minimumReleaseAgeExclude:
-  - '@kitschpatrol/chagent@0.4.0'
-  - '@kitschpatrol/tldraw-cli@6.1.1'
+  - '@kitschpatrol/chagent@0.9.0'
+  - '@kitschpatrol/node-inspect-extracted@3.3.6-fork.1'
+  - '@kitschpatrol/safe-stable-stringify@3.0.1-fork.1'
+  - '@kitschpatrol/tldraw-cli@6.1.2'
+  - 'lognow@0.8.10'
+  - 'poptab@1.2.4'
 packages:
   - '.'
   - playground
