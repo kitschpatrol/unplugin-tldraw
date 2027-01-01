@@ -174,6 +174,7 @@ export class TldrawExport {
 		log.debug(`Saved ${this.resolvedCache.size} entries to persistent cache`)
 	}
 
+	// eslint-disable-next-line unicorn/prefer-default-parameters -- Public `convert()` forwards overrides unchanged, and a default parameter would not replace `null` from JavaScript callers.
 	private async doConvert(absolutePath: string, overrides?: ImportOverrides): Promise<string> {
 		const startTime = performance.now()
 
@@ -293,6 +294,7 @@ export class TldrawExport {
 	private async isFileHashCurrent(
 		sourcePath: string,
 		cachedResultPath: string,
+		// eslint-disable-next-line unicorn/prefer-default-parameters -- Public `convert()` forwards overrides unchanged, and a default parameter would not replace `null` from JavaScript callers.
 		overrides?: ImportOverrides,
 	): Promise<boolean> {
 		if (!(await fileExists(cachedResultPath))) {
