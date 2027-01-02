@@ -1,13 +1,13 @@
 import { defineConfig } from 'vite'
-import Inspect from 'vite-plugin-inspect'
-import Mkcert from 'vite-plugin-mkcert'
-import Tldraw from '../src/vite'
+import inspect from 'vite-plugin-inspect'
+import mkcert from 'vite-plugin-mkcert'
+import tldraw from '../src/vite.ts'
 
 export default defineConfig({
 	plugins: [
-		Mkcert(),
-		Inspect(),
-		Tldraw({
+		process.env.CI === undefined ? mkcert() : undefined,
+		inspect(),
+		tldraw({
 			verbose: true,
 		}),
 	],

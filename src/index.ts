@@ -1,11 +1,13 @@
-import type { UnpluginFactory } from 'unplugin'
+import type { UnpluginFactory, UnpluginInstance } from 'unplugin'
 import path from 'node:path'
 import { createUnplugin } from 'unplugin'
-import type { Options } from './core/options'
-import { parseImportOverrides } from './core/options'
-import { TldrawExport } from './core/tldraw'
+import type { Options } from './core/options.ts'
+import { parseImportOverrides } from './core/options.ts'
+import { TldrawExport } from './core/tldraw.ts'
 
-export const unpluginFactory: UnpluginFactory<Options | undefined> = (options) => {
+export type { Options, TldrawImageOptions } from './core/options.ts'
+
+export const unpluginFactory: UnpluginFactory<Options | undefined, false> = (options) => {
 	const tldrawExport = new TldrawExport(options)
 
 	return {
@@ -44,7 +46,12 @@ export const unpluginFactory: UnpluginFactory<Options | undefined> = (options) =
 	}
 }
 
-export const unplugin = /* #__PURE__ */ createUnplugin(unpluginFactory)
+/**
+ * Resolves `.tldr` imports to generated SVG or PNG files. Each bundler's plugin
+ * is a property, e.g. `unplugin.vite`.
+ */
+export const unplugin: UnpluginInstance<Options | undefined, false> =
+	/* #__PURE__ */ createUnplugin(unpluginFactory)
 
 /** @alias unplugin */
 export default unplugin

@@ -4,18 +4,21 @@
  * @module
  */
 
-import { createRspackPlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unplugin } from './index.ts'
 
 /**
  * Rspack plugin
  *
  * @example
+ * 	;```js
  * 	// rspack.config.js
  * 	import tldraw from '@kitschpatrol/unplugin-tldraw/rspack'
  *
  * 	export default {
- * 		plugins: [tldraw()],
+ * 	  plugins: [tldraw()],
  * 	}
+ * 	```
  */
-export default createRspackPlugin(unpluginFactory)
+const { rspack } = unplugin
+export default rspack
+export { rspack as 'module.exports' }

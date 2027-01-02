@@ -22,12 +22,11 @@
 
 **A universal bundler plugin to automate the import and conversion of local [tldraw](https://tldraw.dev) `.tldr` files into SVG or PNG image assets.**
 
-Built on [unplugin](https://unplugin.unjs.io), it works with Vite, webpack, Rspack, Rollup, Rolldown, esbuild, Farm, Bun, and Nuxt.
+Built on [unplugin](https://unplugin.unjs.io), it works with Vite, webpack, Rspack, Rsbuild, Rollup, Rolldown, esbuild, Farm, Bun, Nuxt, and Astro.
 
 This allows `.tldr` files to be imported just like regular `.webp`, `.jpeg` etc. files in your project:
 
 ```ts
-// main.ts
 import diagram from './assets/architecture.tldr'
 
 const body = document.querySelector<HTMLDivElement>('body')
@@ -46,21 +45,46 @@ import diagramPng from './assets/architecture.tldr?format=png&tldr'
 
 _For lower-level processing of `.tldr` files in Node projects or via the command line, please see [@kitschpatrol/tldraw-cli](https://github.com/kitschpatrol/tldraw-cli). This package replaces an earlier Vite-only package of the same concept: [@kitschpatrol/vite-plugin-tldraw](https://github.com/kitschpatrol/vite-plugin-tldraw)._
 
-## Installation
+## Getting started
 
-### 1. Install the plugin package
+<!-- dependencies -->
+
+### Dependencies
+
+- [Node.js](https://nodejs.org/) 24.16.0 or newer (specifically `^24.16.0 || >=26.3.0`)
+
+<!-- /dependencies -->
+
+<!-- development-dependencies -->
+
+### Development dependencies
+
+- [pnpm](https://pnpm.io/) 12.31.0
+
+<!-- /development-dependencies -->
+
+<!-- install -->
+
+### Installation
+
+Add it to your project:
 
 ```sh
 npm install @kitschpatrol/unplugin-tldraw
 ```
 
-### 2. Add the plugin to your bundler config
+<!-- /install -->
+
+### Add the plugin to your bundler config
+
+Import the entry point for your bundler and add it to the plugin list.
 
 <details>
 <summary>Vite</summary>
 
+In `vite.config.ts`:
+
 ```ts
-// vite.config.ts
 import tldraw from '@kitschpatrol/unplugin-tldraw/vite'
 import { defineConfig } from 'vite'
 
@@ -74,8 +98,9 @@ export default defineConfig({
 <details>
 <summary>Rollup</summary>
 
-```ts
-// rollup.config.js
+In `rollup.config.js`:
+
+```js
 import tldraw from '@kitschpatrol/unplugin-tldraw/rollup'
 
 export default {
@@ -88,13 +113,15 @@ export default {
 <details>
 <summary>Rolldown</summary>
 
-```ts
-// rolldown.config.js
-import tldraw from '@kitschpatrol/unplugin-tldraw/rolldown'
+In `rolldown.config.ts`:
 
-export default {
+```ts
+import tldraw from '@kitschpatrol/unplugin-tldraw/rolldown'
+import { defineConfig } from 'rolldown'
+
+export default defineConfig({
   plugins: [tldraw()],
-}
+})
 ```
 
 </details>
@@ -102,8 +129,9 @@ export default {
 <details>
 <summary>webpack</summary>
 
+In `webpack.config.js`:
+
 ```js
-// webpack.config.js
 import tldraw from '@kitschpatrol/unplugin-tldraw/webpack'
 
 export default {
@@ -116,8 +144,9 @@ export default {
 <details>
 <summary>Rspack</summary>
 
+In `rspack.config.js`:
+
 ```js
-// rspack.config.js
 import tldraw from '@kitschpatrol/unplugin-tldraw/rspack'
 
 export default {
@@ -128,13 +157,31 @@ export default {
 </details>
 
 <details>
-<summary>esbuild</summary>
+<summary>Rsbuild</summary>
+
+In `rsbuild.config.ts`:
 
 ```ts
+import tldraw from '@kitschpatrol/unplugin-tldraw/rsbuild'
+import { defineConfig } from '@rsbuild/core'
+
+export default defineConfig({
+  plugins: [tldraw()],
+})
+```
+
+</details>
+
+<details>
+<summary>esbuild</summary>
+
+```js
 import tldraw from '@kitschpatrol/unplugin-tldraw/esbuild'
 import { build } from 'esbuild'
 
-build({ plugins: [tldraw()] })
+await build({
+  plugins: [tldraw()],
+})
 ```
 
 </details>
@@ -142,13 +189,15 @@ build({ plugins: [tldraw()] })
 <details>
 <summary>Farm</summary>
 
+In `farm.config.ts`:
+
 ```ts
-// farm.config.js
+import { defineConfig } from '@farmfe/core'
 import tldraw from '@kitschpatrol/unplugin-tldraw/farm'
 
-export default {
+export default defineConfig({
   plugins: [tldraw()],
-}
+})
 ```
 
 </details>
@@ -157,11 +206,11 @@ export default {
 <summary>Bun</summary>
 
 ```ts
-// build.ts
 import tldraw from '@kitschpatrol/unplugin-tldraw/bun'
 
-Bun.build({
-  entrypoints: ['./index.ts'],
+await Bun.build({
+  entrypoints: ['./src/index.ts'],
+  outdir: './dist',
   plugins: [tldraw()],
 })
 ```
@@ -171,8 +220,9 @@ Bun.build({
 <details>
 <summary>Nuxt</summary>
 
+In `nuxt.config.ts`:
+
 ```ts
-// nuxt.config.ts
 export default defineNuxtConfig({
   modules: ['@kitschpatrol/unplugin-tldraw/nuxt'],
 })
@@ -180,7 +230,57 @@ export default defineNuxtConfig({
 
 </details>
 
-### 3. Configure TypeScript
+<details>
+<summary>Astro</summary>
+
+Astro is not an [official unplugin target](https://unplugin.unjs.io/guide/), but it builds with Vite. The `/astro` entry point is an Astro integration that registers the Vite plugin. It supports Astro 4 through 7.
+
+In `astro.config.ts`:
+
+```ts
+import tldraw from '@kitschpatrol/unplugin-tldraw/astro'
+import { defineConfig } from 'astro/config'
+
+export default defineConfig({
+  integrations: [tldraw()],
+})
+```
+
+Astro loads the generated images itself, so a `.tldr` import returns an [Astro image](https://docs.astro.build/en/guides/images/) instead of a path string. Use its `src` property, or pass it to the `<Image />` component:
+
+```astro
+---
+import { Image } from 'astro:assets'
+import diagram from '../assets/architecture.tldr'
+---
+
+<img src={diagram.src} width={diagram.width} height={diagram.height} alt="Architecture" />
+<Image src={diagram} alt="Architecture" />
+```
+
+In TypeScript projects, skip the `@kitschpatrol/unplugin-tldraw/client` types described below, which declare path strings. Declare the imports in `src/env.d.ts` instead:
+
+```ts
+declare module '*.tldr' {
+  const image: ImageMetadata
+  export default image
+}
+
+declare module '*&tldr' {
+  const image: ImageMetadata
+  export default image
+}
+```
+
+If you change `cacheDirectory`, keep it inside your project. Astro's SVG components import from `astro`, which must be resolvable from the cached image.
+
+`astro add` does not support entry points below the package root, so add the integration to the config by hand.
+
+</details>
+
+The plugin resolves each import to a generated `.svg` or `.png` file, which your bundler then loads like any other image. Vite, Rsbuild, Farm, Bun, Nuxt, and Astro handle images by default. Rollup, Rolldown, webpack, and Rspack need to be configured to, for example with an [asset module](https://webpack.js.org/guides/asset-modules/) rule in webpack or Rspack.
+
+### Configure TypeScript
 
 _Skip this step if you're using plain JavaScript._
 
@@ -206,7 +306,7 @@ This step should take care of errors like:
 Cannot find module './assets/test-sketch.tldr' or its corresponding type declarations.ts(2307)
 ```
 
-#### 4. Install VS Code preview extension (Optional)
+### Install VS Code preview extension (Optional)
 
 If you're using VS Code, an [extension](https://github.com/kitschpatrol/vscode-tldraw-preview) is available to provide hover-previews for tldr file paths:
 
@@ -225,7 +325,6 @@ Add it to your project, most likely in an `assets` folder.
 Then simply import the `.tldr` file to get a working asset path:
 
 ```ts
-// example.ts
 import diagram from './assets/test-sketch.tldr'
 
 // Logs a path to the generated SVG
@@ -262,10 +361,9 @@ See the sections below for additional conversion options.
 
 ### Plugin options example
 
-Configure the plugin to always generate PNGs with a transparent background, and to log conversion details:
+Configure the plugin to always generate PNGs with a transparent background, and to log conversion details, in `vite.config.ts`:
 
 ```ts
-// vite.config.ts
 import tldraw from '@kitschpatrol/unplugin-tldraw/vite'
 import { defineConfig } from 'vite'
 
@@ -306,7 +404,6 @@ In addition to all `TldrawImageOptions`, query parameters also accept additional
 ### Import path query parameter examples
 
 ```ts
-// example.ts
 import diagramFrame from './assets/test-sketch-three-frames.tldr?frame=frame-1&tldr'
 import diagramDark from './assets/test-sketch.tldr?dark=true&tldr'
 import diagramPng from './assets/test-sketch.tldr?format=png&tldr'
@@ -369,7 +466,7 @@ _After_:
 import tldraw from '@kitschpatrol/unplugin-tldraw/vite'
 ```
 
-For other bundlers (webpack, Rollup, Rolldown, esbuild, Rspack, Farm, Bun), see the [Installation](#2-add-the-plugin-to-your-bundler-config) section above for the correct subpath.
+For other bundlers, see the [bundler config](#add-the-plugin-to-your-bundler-config) section above for the correct subpath.
 
 ### TypeScript client types
 
@@ -410,6 +507,16 @@ The cache moved from `node_modules/.vite/tldr/` to `./node_modules/.cache/tldraw
 ### Unchanged
 
 Import-path query parameters (e.g. `?format=png&tldr`), the `&tldr` / `&tldraw` suffix requirement, the `frame` and `page` selectors, every key on `TldrawImageOptions` (`format`, `dark`, `transparent`, `stripStyle`, `padding`, `scale`), and the underlying [`@kitschpatrol/tldraw-cli`](https://github.com/kitschpatrol/tldraw-cli) conversion engine all behave exactly as before.
+
+## Development notes
+
+### Agent skills
+
+`pnpm install` links agent skills from `@kitschpatrol/shared-config`, `@kitschpatrol/tldraw-cli`, and `tsdown` into `.agents/skills` and `.claude/skills`, as configured by the `permissions` and `skills` settings in `pnpm-workspace.yaml`. Both directories are ignored by Git.
+
+### Tests
+
+`pnpm test` mocks the conversion step, so it doesn't launch a browser. `pnpm test:browser` converts real sketches through the Vite plugin.
 
 ## Maintainers
 

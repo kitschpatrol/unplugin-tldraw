@@ -9,12 +9,14 @@
 		"vite",
 		"webpack",
 		"rspack",
+		"rsbuild",
 		"rollup",
 		"rolldown",
 		"esbuild",
 		"farm",
 		"bun",
 		"nuxt",
+		"astro",
 		"diagram",
 		"drawing",
 		"whiteboard",
@@ -38,8 +40,8 @@
 	"type": "module",
 	"exports": {
 		".": "./dist/index.js",
-		"./*": "./*",
 		"./api": "./dist/api.js",
+		"./astro": "./dist/astro.js",
 		"./bun": "./dist/bun.js",
 		"./client": {
 			"types": "./dist/client.d.ts"
@@ -47,8 +49,10 @@
 		"./esbuild": "./dist/esbuild.js",
 		"./farm": "./dist/farm.js",
 		"./nuxt": "./dist/nuxt.js",
+		"./package.json": "./package.json",
 		"./rolldown": "./dist/rolldown.js",
 		"./rollup": "./dist/rollup.js",
+		"./rsbuild": "./dist/rsbuild.js",
 		"./rspack": "./dist/rspack.js",
 		"./vite": "./dist/vite.js",
 		"./webpack": "./dist/webpack.js"
@@ -71,8 +75,8 @@
 		"build": "tsdown",
 		"clean-deep": "shx rm -f pnpm-lock.yaml && git clean -fdX",
 		"dev": "tsdown --watch",
-		"fix": "ksc fix",
-		"lint": "ksc lint",
+		"fix": "pnpm build && ksc fix",
+		"lint": "pnpm build && ksc lint",
 		"play": "poptab && pnpm -C playground run dev",
 		"release": "bumpp --commit 'Release: %s' --all --execute 'chagent --root-changelog package --skip-package playground' && pnpm build && pnpm publish --otp $(op item get npm --otp)",
 		"test": "vitest run",
@@ -89,19 +93,21 @@
 		"unplugin": "^3.8.0"
 	},
 	"devDependencies": {
-		"@farmfe/core": "^1.7.11",
+		"@farmfe/core": "^2.0.2",
 		"@kitschpatrol/chagent": "^0.11.1",
 		"@kitschpatrol/shared-config": "^8.16.0",
 		"@nuxt/kit": "^4.7.1",
 		"@nuxt/schema": "^4.7.1",
+		"@rsbuild/core": "^2.3.10",
 		"@rspack/core": "^2.4.0",
 		"@vitest/browser-playwright": "^5.1.2",
+		"astro": "^7.5.4",
 		"bumpp": "^12.3.0",
 		"esbuild": "*",
 		"playwright": "^1.66.1",
 		"poptab": "^1.2.5",
 		"rolldown": "^1.6.0",
-		"rollup": "^4.69.1",
+		"rollup": "^5.2.1",
 		"shx": "^0.4.0",
 		"tsdown": "^0.23.13",
 		"typescript": "~6.0.3",
@@ -113,12 +119,14 @@
 		"@farmfe/core": ">=1",
 		"@nuxt/kit": "^3 || ^4",
 		"@nuxt/schema": "^3 || ^4",
+		"@rsbuild/core": "^1.0.1 || ^2",
 		"@rspack/core": "^1 || ^2",
+		"astro": "^4 || ^5 || ^6 || ^7",
 		"esbuild": "*",
-		"rolldown": ">=1.0.0-rc.1",
-		"rollup": "^3 || ^4",
+		"rolldown": "^1",
+		"rollup": "^4.1 || ^5",
 		"vite": ">=3",
-		"webpack": "^4 || ^5"
+		"webpack": "^5"
 	},
 	"peerDependenciesMeta": {
 		"@farmfe/core": {
@@ -130,7 +138,13 @@
 		"@nuxt/schema": {
 			"optional": true
 		},
+		"@rsbuild/core": {
+			"optional": true
+		},
 		"@rspack/core": {
+			"optional": true
+		},
+		"astro": {
 			"optional": true
 		},
 		"esbuild": {

@@ -1,6 +1,6 @@
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { DEFAULT_OPTIONS, parseImportOverrides, resolveOptions } from '../src/core/options'
+import { DEFAULT_OPTIONS, parseImportOverrides, resolveOptions } from '../src/core/options.ts'
 
 vi.mock('lognow', () => ({
 	log: {

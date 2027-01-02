@@ -1,6 +1,6 @@
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
-import tldraw from './src/vite'
+import tldraw from './src/vite.ts'
 
 export default defineConfig({
 	plugins: [tldraw({ verbose: true })],

@@ -4,18 +4,21 @@
  * @module
  */
 
-import { createRolldownPlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unplugin } from './index.ts'
 
 /**
  * Rolldown plugin
  *
  * @example
+ * 	;```ts
  * 	// rolldown.config.js
  * 	import tldraw from '@kitschpatrol/unplugin-tldraw/rolldown'
  *
  * 	export default {
- * 		plugins: [tldraw()],
+ * 	  plugins: [tldraw()],
  * 	}
+ * 	```
  */
-export default createRolldownPlugin(unpluginFactory)
+const { rolldown } = unplugin
+export default rolldown
+export { rolldown as 'module.exports' }

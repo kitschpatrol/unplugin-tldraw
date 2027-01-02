@@ -1,2 +1,2 @@
-export { resolveOptions } from './core/options'
-export { TldrawExport } from './core/tldraw'
+export { resolveOptions } from './core/options.ts'
+export { TldrawExport } from './core/tldraw.ts'

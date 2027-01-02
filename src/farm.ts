@@ -4,18 +4,21 @@
  * @module
  */
 
-import { createFarmPlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unplugin } from './index.ts'
 
 /**
  * Farm plugin
  *
  * @example
+ * 	;```ts
  * 	// farm.config.js
  * 	import tldraw from '@kitschpatrol/unplugin-tldraw/farm'
  *
  * 	export default {
- * 		plugins: [tldraw()],
+ * 	  plugins: [tldraw()],
  * 	}
+ * 	```
  */
-export default createFarmPlugin(unpluginFactory)
+const { farm } = unplugin
+export default farm
+export { farm as 'module.exports' }

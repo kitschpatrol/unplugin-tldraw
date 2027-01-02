@@ -4,8 +4,7 @@
  * @module
  */
 
-import { createEsbuildPlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unplugin } from './index.ts'
 
 // @case-police-ignore esbuild
 
@@ -13,9 +12,13 @@ import { unpluginFactory } from './index'
  * Esbuild plugin
  *
  * @example
+ * 	;```ts
  * 	import { build } from 'esbuild'
  * 	import tldraw from '@kitschpatrol/unplugin-tldraw/esbuild'
  *
  * 	build({ plugins: [tldraw()] })
+ * 	```
  */
-export default createEsbuildPlugin(unpluginFactory)
+const { esbuild } = unplugin
+export default esbuild
+export { esbuild as 'module.exports' }

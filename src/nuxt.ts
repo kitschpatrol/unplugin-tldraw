@@ -5,9 +5,9 @@
  */
 
 import { addVitePlugin, addWebpackPlugin, defineNuxtModule } from '@nuxt/kit'
-import type { Options } from './core/options'
-import vite from './vite'
-import webpack from './webpack'
+import type { Options } from './core/options.ts'
+import vite from './vite.ts'
+import webpack from './webpack.ts'
 
 export type ModuleOptions = Options
 

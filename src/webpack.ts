@@ -4,8 +4,7 @@
  * @module
  */
 
-import { createWebpackPlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unplugin } from './index.ts'
 
 // @case-police-ignore webpack
 
@@ -13,11 +12,15 @@ import { unpluginFactory } from './index'
  * Webpack plugin
  *
  * @example
+ * 	;```js
  * 	// webpack.config.js
  * 	import tldraw from '@kitschpatrol/unplugin-tldraw/webpack'
  *
  * 	export default {
- * 		plugins: [tldraw()],
+ * 	  plugins: [tldraw()],
  * 	}
+ * 	```
  */
-export default createWebpackPlugin(unpluginFactory)
+const { webpack } = unplugin
+export default webpack
+export { webpack as 'module.exports' }

@@ -4,18 +4,22 @@
  * @module
  */
 
-import { createVitePlugin } from 'unplugin'
-import { unpluginFactory } from './index'
+import { unplugin } from './index.ts'
 
 /**
  * Vite plugin
  *
  * @example
+ * 	;```ts
  * 	// vite.config.ts
  * 	import tldraw from '@kitschpatrol/unplugin-tldraw/vite'
+ * 	import { defineConfig } from 'vite'
  *
  * 	export default defineConfig({
- * 		plugins: [tldraw()],
+ * 	  plugins: [tldraw()],
  * 	})
+ * 	```
  */
-export default createVitePlugin(unpluginFactory)
+const { vite } = unplugin
+export default vite
+export { vite as 'module.exports' }

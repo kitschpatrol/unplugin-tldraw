@@ -8,8 +8,8 @@ import path from 'node:path'
 import pLimit from 'p-limit'
 import prettyBytes from 'pretty-bytes'
 import prettyMilliseconds from 'pretty-ms'
-import type { ImportOverrides, Options, ResolvedOptions } from './options'
-import { resolveOptions } from './options'
+import type { ImportOverrides, Options, ResolvedOptions } from './options.ts'
+import { resolveOptions } from './options.ts'
 
 type PersistentCacheEntry = {
 	result: string
