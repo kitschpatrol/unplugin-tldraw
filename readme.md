@@ -180,9 +180,14 @@ import tldraw from '@kitschpatrol/unplugin-tldraw/esbuild'
 import { build } from 'esbuild'
 
 await build({
+  bundle: true,
+  entryPoints: ['./src/index.ts'],
+  outdir: './dist',
   plugins: [tldraw()],
 })
 ```
+
+Images use esbuild's [`file` loader](https://esbuild.github.io/content-types/#file) unless you configure a different `loader` for `.svg` or `.png`.
 
 </details>
 
@@ -278,7 +283,7 @@ If you change `cacheDirectory`, keep it inside your project. Astro's SVG compone
 
 </details>
 
-The plugin resolves each import to a generated `.svg` or `.png` file, which your bundler then loads like any other image. Vite, Rsbuild, Farm, Bun, Nuxt, and Astro handle images by default. Rollup, Rolldown, webpack, and Rspack need to be configured to, for example with an [asset module](https://webpack.js.org/guides/asset-modules/) rule in webpack or Rspack.
+The plugin resolves each import to a generated `.svg` or `.png` file, which your bundler then loads like any other image. Vite, Rsbuild, esbuild, Farm, Bun, Nuxt, and Astro need no extra configuration. Rollup, Rolldown, webpack, and Rspack need to be configured to, for example with an [asset module](https://webpack.js.org/guides/asset-modules/) rule in webpack or Rspack.
 
 ### Configure TypeScript
 

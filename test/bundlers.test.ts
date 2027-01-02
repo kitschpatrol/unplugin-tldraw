@@ -4,6 +4,7 @@ import type { Compiler as WebpackCompiler } from 'webpack'
 import { build as farmBuild } from '@farmfe/core'
 import { createRsbuild } from '@rsbuild/core'
 import { rspack } from '@rspack/core'
+import { build as esbuildBuild } from 'esbuild'
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
@@ -13,6 +14,7 @@ import { build as viteBuild } from 'vite'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import webpack from 'webpack'
 import bunPlugin from '../src/bun.ts'
+import esbuildPlugin from '../src/esbuild.ts'
 import farmPlugin from '../src/farm.ts'
 import rolldownPlugin from '../src/rolldown.ts'
 import rollupPlugin from '../src/rollup.ts'
@@ -64,6 +66,15 @@ async function compile(compiler: RspackCompiler | WebpackCompiler): Promise<void
 }
 
 const builds: Record<string, Build> = {
+	async esbuild(outputDirectory, cacheDirectory) {
+		await esbuildBuild({
+			bundle: true,
+			entryPoints: [fixturePath],
+			logLevel: 'silent',
+			outdir: outputDirectory,
+			plugins: [esbuildPlugin({ cacheDirectory })],
+		})
+	},
 	async farm(outputDirectory, cacheDirectory) {
 		await farmBuild({
 			compilation: {
@@ -174,6 +185,21 @@ describe('bundlers', () => {
 			expect(contents).toContainEqual(expect.stringContaining('<title>dark</title>'))
 		},
 	)
+
+	it('esbuild uses the loader configured for the image format', async () => {
+		const result = await esbuildBuild({
+			bundle: true,
+			entryPoints: [fixturePath],
+			loader: { '.svg': 'dataurl' },
+			logLevel: 'silent',
+			outdir: path.join(temporaryDirectory, 'dist'),
+			plugins: [esbuildPlugin({ cacheDirectory: path.join(temporaryDirectory, 'cache') })],
+			write: false,
+		})
+
+		expect(result.outputFiles).toHaveLength(1)
+		expect(result.outputFiles[0]?.text).toContain('data:image/svg+xml')
+	})
 
 	it('bun returns a plugin with a setup function', () => {
 		// Bun's bundler only runs in Bun, so check the shape that `Bun.build` requires
