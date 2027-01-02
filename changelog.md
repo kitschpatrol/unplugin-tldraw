@@ -9,6 +9,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [1.1.7] - 2027-01-02
+
+### Added
+
+- Add a `/rsbuild` plugin for Rsbuild `^1.0.1 || ^2`.
+- Add an `/astro` integration for Astro 4 through 7. Imports return Astro images with `src`, `width`, `height`, and `format` properties.
+- Export the `Options` and `TldrawImageOptions` types from the package root.
+
+### Changed
+
+- **Breaking:** Return plugin factories directly from CommonJS `require()` calls to the bundler entry points. Remove `.default` from existing calls.
+- **Breaking:** Support Rollup 5 and raise the minimum supported Rollup version to 4.1, dropping Rollup 3 and 4.0.x.
+- **Breaking:** Limit the Rolldown peer dependency to stable 1.x releases (`^1`), dropping support for release candidates.
+- Pick up the tldraw 5.7 renderer and Puppeteer 26 updates for `.tldr` conversions.
+- Update Unicode transliteration when matching slugified frame and page names. For example, `BÜRO` now matches `buero`.
+- Color and wrap verbose logs only when writing to a terminal, keeping piped and CI output plain.
+
+### Removed
+
+- **Breaking:** Drop support for webpack 4. The webpack plugin now requires webpack 5.
+- **Breaking:** Remove the `./*` wildcard export, restricting deep imports to explicit package entry points. Keep `package.json` available as an explicit export.
+
+### Fixed
+
+- Fix `.tldr` imports in esbuild by loading generated SVG and PNG files with the `file` loader by default and honoring custom loaders for each format.
+- Fix the `/bun` entry point to return a Bun plugin with the `setup` function required by `Bun.build()`.
+- Resolve relative importer paths against Farm’s project root when locating `.tldr` files.
+
+### Documentation
+
+- Refresh the getting started guide with Node.js and pnpm requirements, updated bundler configuration examples, and guidance on image loaders and asset modules.
+- Document Rsbuild and Astro setup, including how to use Astro’s `<Image />` component, declare `ImageMetadata` types, and configure the cache directory.
+- Document how pnpm links agent skills and how the mocked conversion tests differ from the browser tests.
+
+### Maintenance
+
+- Raise the minimum runtime dependency versions to `@kitschpatrol/tldraw-cli` 6.1.4, `lognow` 0.9.2, and `unplugin` 3.8.0 ([#4](https://github.com/kitschpatrol/unplugin-tldraw/pull/4)).
+- Share a single typed `unplugin` instance across bundler entry points and use explicit `.ts` extensions for relative imports.
+- Add build tests for Vite, webpack, Rspack, Rsbuild, Rollup, Rolldown, Farm, and esbuild covering regular and dark-mode imports. Check custom esbuild loaders, Astro image metadata, and Bun’s plugin interface.
+- Build the package before running `pnpm lint` or `pnpm fix`, tighten import checks for source files and readme examples, and exclude test fixtures from static analysis.
+- Refresh shared-config, chagent, tsdown, Playwright, Vite, Rolldown, Rspack, webpack, and other development dependencies. Upgrade development builds to Farm 2 and Rollup 5 and add Rsbuild and Astro.
+- Update pnpm to 12.31.0, migrate the ESLint peer exception to a `:peer` override, refresh minimum release age exemptions, and remove the obsolete `unrs-resolver` build approval.
+- Add workspace overrides for `glob`, `minimatch`, `domutils`, `css-select`, and `css-what`, and exclude Farm 2’s unused Vite 5 dependency.
+- Refresh GitHub Actions for CI, release notes, repository metadata sync, and automated dependency updates. Check release tags with `git merge-base --is-ancestor` and fetch the full Git history for dependency updates.
+
 ## [1.1.6] - 2026-12-02
 
 ### Changed
@@ -134,3 +179,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [1.1.4]: https://github.com/kitschpatrol/unplugin-tldraw/compare/v1.1.3...v1.1.4
 [1.1.5]: https://github.com/kitschpatrol/unplugin-tldraw/compare/v1.1.4...v1.1.5
 [1.1.6]: https://github.com/kitschpatrol/unplugin-tldraw/compare/v1.1.5...v1.1.6
+[1.1.7]: https://github.com/kitschpatrol/unplugin-tldraw/compare/v1.1.6...v1.1.7
