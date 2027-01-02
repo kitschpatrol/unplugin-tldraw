@@ -3,6 +3,11 @@ allowBuilds:
   esbuild: true
   puppeteer: true
 ignoreWorkspaceRootCheck: true
+minimumReleaseAgeExclude:
+  - '@kitschpatrol/chagent@0.11.1'
+  - '@kitschpatrol/tldraw-cli@6.1.4'
+  - lognow@0.9.2
+  - poptab@1.2.5
 overrides:
   # These callers use glob's promise API. Remove each override when the caller upgrades from glob 10.
   '@npmcli/map-workspaces@3>glob@10': ^15.0.0

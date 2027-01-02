@@ -192,8 +192,8 @@ importers:
   .:
     dependencies:
       '@kitschpatrol/tldraw-cli':
-        specifier: ^6.1.3
-        version: 6.1.3
+        specifier: ^6.1.4
+        version: 6.1.4
       '@types/node':
         specifier: ~24.13.6
         version: 24.13.6
@@ -201,8 +201,8 @@ importers:
         specifier: ^6.1.7
         version: 6.1.7
       lognow:
-        specifier: ^0.9.1
-        version: 0.9.1
+        specifier: ^0.9.2
+        version: 0.9.2
       p-limit:
         specifier: ^7.3.3
         version: 7.3.3
@@ -220,8 +220,8 @@ importers:
         specifier: ^1.7.11
         version: 1.7.11(@types/node@24.13.6)(supports-color@10.2.2)
       '@kitschpatrol/chagent':
-        specifier: ^0.11.0
-        version: 0.11.0(bumpp@12.3.0)
+        specifier: ^0.11.1
+        version: 0.11.1(bumpp@12.3.0)
       '@kitschpatrol/shared-config':
         specifier: ^8.16.0
         version: 8.16.0(@pnpm/logger@1100.0.0)(@types/estree@1.0.11)(@types/node@24.13.6)(@types/unist@3.0.3)(@typescript-eslint/utils@8.79.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(jiti@2.7.0)(mdast-util-from-markdown@2.1.0(supports-color@10.2.2))(mdast-util-mdx@3.0.0(supports-color@10.2.2))(micromark-util-types@2.0.3)(postcss-html@2.0.1(postcss@8.5.35))(remark-parse@11.0.0(supports-color@10.2.2))(stylelint-order@9.0.0(stylelint@18.3.0))(supports-color@10.2.2)(svelte@5.64.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vitest@5.1.2)
@@ -247,8 +247,8 @@ importers:
         specifier: ^1.66.1
         version: 1.66.1
       poptab:
-        specifier: ^1.2.4
-        version: 1.2.4
+        specifier: ^1.2.5
+        version: 1.2.5
       rolldown:
         specifier: ^1.6.0
         version: 1.6.0
@@ -1266,8 +1266,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@kitschpatrol/chagent@0.11.0':
-    resolution: {integrity: sha512-+NVPBIx+6tCNh8g0R1NS3Cd565UQm3nDMuM8WslIr2o9QdGJrjyqJ54oAAC7PxI8svqOjz/GsL4vCCae/23DZw==}
+  '@kitschpatrol/chagent@0.11.1':
+    resolution: {integrity: sha512-/WaR7rMLQWefbUx3goTil/G4/ueDXm0NuSbEweJ7j0TCFNdDCB9WD/+TeWNJOTkLChAOtkgvfSyNvCP5+Kza6g==}
     engines: {node: ^24.16.0 || >=26.3.0}
     hasBin: true
     peerDependencies:
@@ -1329,8 +1329,8 @@ packages:
     engines: {node: ^24.16.0 || >=26.3.0}
     hasBin: true
 
-  '@kitschpatrol/tldraw-cli@6.1.3':
-    resolution: {integrity: sha512-sKr3HceWA5rigmTEG4hB0qQT/f6YNWgLdcFNcYJWeGmLHCu+WArTnAb/pD+KexmZ8saytYuwNnAv4EyCVO6Pig==}
+  '@kitschpatrol/tldraw-cli@6.1.4':
+    resolution: {integrity: sha512-kZdeIRACBsWiJeqGIhj81kg2k3xbeLF50WfGDvb5IVDx9U5+cMNihahSQ2gahJqRnGxuC7FODu7N8fEOzTZcQw==}
     engines: {node: ^22.22.2 || ^24.0.0 || >=26.0.0}
     hasBin: true
 
@@ -4710,9 +4710,9 @@ packages:
   hastscript@9.0.3:
     resolution: {integrity: sha512-1ALZXSmCGmW3h8AMz4R4+QKSKFi7sNgXLVwmwB8FYVtl1CwQ3WDkSAEY/d5tp1g/vbQgq2s1WlHgfO3jbw1TsA==}
 
-  hono@4.13.28:
-    resolution: {integrity: sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.8:
+    resolution: {integrity: sha512-aqbUkZnz3AJIBk7bjIOivW3rsoYTgU0lQkP7u9HoPLu3z773Qtiiz93mZ7sd4fhYv/s84uubDV9m29fkLy/LVg==}
+    engines: {node: '>=22.12.0'}
 
   hookable@6.1.2:
     resolution: {integrity: sha512-+abwxtiEA52GCVIsQqut3S/uKTbUwYIp4Pe/vv+6py5XiXBCqMZHg6pA6Y5qhgLSEys0/cYuPbO0z1QFj5ZCmg==}
@@ -5390,6 +5390,15 @@ packages:
 
   lognow@0.9.1:
     resolution: {integrity: sha512-2rbq7439uA02qsyPyTG/gLzs25tASSq7dAyVC2CebqJNqXJOIyfgWENiV6JYWuSU4EPtyq4HSEw5oaOhUqnrQw==}
+    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
+    peerDependencies:
+      electron: '>=39.8.10'
+    peerDependenciesMeta:
+      electron:
+        optional: true
+
+  lognow@0.9.2:
+    resolution: {integrity: sha512-uvZJL7wVBmXJuSYC32Q6vek0aegpJKG3+ebLtrpxOpJYnwnPvtaah0ABMx+vSldIXIuyPYxsXG77wG+oqtVhjw==}
     engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
     peerDependencies:
       electron: '>=39.8.10'
@@ -6188,8 +6197,8 @@ packages:
     resolution: {integrity: sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==}
     engines: {node: '>=14.19.0'}
 
-  poptab@1.2.4:
-    resolution: {integrity: sha512-ETZxAWhhOBUQJ0Z0rv7z9EJOaBWi1whaLcYY4IKsu3QQ+DcleoHoQ05RgYIv/OwidalbfeZiI2gNg+6TmETIDw==}
+  poptab@1.2.5:
+    resolution: {integrity: sha512-vjHyhguY7QDFY6mpQ7Rjo+IN+Chvm/KJt0ubMsCfnmJADaJshWfXkBDbPkp3K9vmmCJf7ENO7xrPvk+4oSLstw==}
     engines: {node: ^24.16.0 || >=26.0.0}
     hasBin: true
 
@@ -8816,9 +8825,9 @@ snapshots:
 
   '@gar/promise-retry@1.0.3': {}
 
-  '@hono/node-server@2.2.0(hono@4.13.28)':
+  '@hono/node-server@2.2.0(hono@5.0.8)':
     dependencies:
-      hono: 4.13.28
+      hono: 5.0.8
 
   '@html-eslint/core@0.70.0':
     dependencies:
@@ -8920,13 +8929,13 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kitschpatrol/chagent@0.11.0(bumpp@12.3.0)':
+  '@kitschpatrol/chagent@0.11.1(bumpp@12.3.0)':
     dependencies:
       '@clack/prompts': 1.9.1
       '@types/node': 24.13.6
       cosmiconfig: 10.0.1
       cross-spawn: 8.0.0
-      lognow: 0.8.10
+      lognow: 0.9.1
       semver: 7.8.6
       yaml: 2.9.1
       yargs: 18.2.1
@@ -9331,14 +9340,14 @@ snapshots:
       - stylelint-order
       - typescript
 
-  '@kitschpatrol/tldraw-cli@6.1.3':
+  '@kitschpatrol/tldraw-cli@6.1.4':
     dependencies:
-      '@hono/node-server': 2.2.0(hono@4.13.28)
+      '@hono/node-server': 2.2.0(hono@5.0.8)
       '@sindresorhus/slugify': 4.0.1
       '@types/node': 22.20.8
       cheerio: 1.2.0
       get-port: 7.2.0
-      hono: 4.13.28
+      hono: 5.0.8
       nanoid: 6.0.2
       natural-orderby: 5.0.0
       open: 11.0.4
@@ -12797,7 +12806,7 @@ snapshots:
       property-information: 7.2.0
       space-separated-tokens: 2.0.2
 
-  hono@4.13.28: {}
+  hono@5.0.8: {}
 
   hookable@6.1.2: {}
 
@@ -13452,6 +13461,24 @@ snapshots:
       '@types/node': 22.12.0
       defu: 6.1.7
       fast-wrap-ansi: 0.2.2
+      filenamify: 7.0.3
+      loglayer: 9.4.0
+      next-json: 0.5.3
+      serialize-error: 13.1.0
+      terminal-size: 4.0.1
+      tinyrainbow: 3.2.1
+      untildify: 6.0.0
+
+  lognow@0.9.2:
+    dependencies:
+      '@kitschpatrol/node-inspect-extracted': 3.3.6-fork.1
+      '@kitschpatrol/safe-stable-stringify': 3.0.1-fork.1
+      '@loglayer/context-manager': 2.3.0
+      '@loglayer/transport': 3.3.0
+      '@loglayer/transport-log-file-rotation': 3.3.0
+      '@types/node': 22.12.0
+      defu: 6.1.7
+      fast-wrap-ansi: 0.2.4
       filenamify: 7.0.3
       loglayer: 9.4.0
       next-json: 0.5.3
@@ -14601,7 +14628,7 @@ snapshots:
 
   pngjs@7.0.0: {}
 
-  poptab@1.2.4:
+  poptab@1.2.5:
     dependencies:
       '@sindresorhus/is': 8.1.0
       '@types/node': 24.13.6
